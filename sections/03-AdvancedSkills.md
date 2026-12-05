@@ -357,6 +357,8 @@ Here are 81 questions that you should answer when starting a project
 - **Is the schema well-defined, or is it dynamic?**
 - **How are changes in the data structure from the source (schema evolution) handled?**
 
+For CSV read by column name, check the first logical record for duplicate or blank headers before mapping rows to keys. Verify that distinct test values reach the intended columns: row counts can still match when a name collision loses a value. See a [reproduction using Python's standard library](https://kit.chcbz.net/collections/commerce/csv-duplicate-header-case.html).
+
 #### Data Volume & Velocity
 - **How much data is transmitted per transmission?**
 - **How fast is the data coming in?** (e.g., messages per minute)
